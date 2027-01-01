@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    Dish type: {{ dishtype.name }}
+  </h1>
+
+  <div class="ml-3">
+    <h4>Dishes:</h4>
+    {% for dish in dish_type.dishes.all %}
+      <hr>
+      <p><strong>- </strong> <a href="{% url 'restaurant:dish-detail' pk=dish.id %}">{{ dish.name }}</a></p>
+    {% empty %}
+      <p>No dishes!</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>
+    Dish: {{ dish.name }}
+  </h1>
+
+  <p><strong>Description:</strong> {{ dish.description }}</p>
+  <p><strong>Price:</strong> {{ dish.price }}$</p>
+  <p><strong>DishType:</strong> {{ dish.dish_type }}</p>
+
+  <div class="ml-3">
+    <h4>Cooks:</h4>
+    {% for cook in dish.cooks.all %}
+      <hr>
+      <p><strong>Username:</strong> <a href="{% url 'restaurant:cook-detail' pk=cook.id %}">{{ cook.username }}</a></p>
+      <p><strong>Name:</strong>{{ cook.first_name }} {{ cook.last_name }}</p>
+      <p><strong>Email:</strong>{{ cook.email }}</p>
+    {% empty %}
+      <p>No cooks!</p>
+    {% endfor %}
+  </div>
+
+    <div class="ml-3">
+    <h4>Ingredients:</h4>
+    {% for ingredient in dish.ingredients.all %}
+      <hr>
+      <p><strong>- </strong><a href="{% url 'restaurant:ingredient-detail' pk=ingredient.id %}">{{ ingredient.name }}({{ ingredient.cost }}$)</a></p>
+    {% empty %}
+      <p>No ingredients!</p>
+    {% endfor %}
+      <p><strong>Total cost: </strong> {{ dish.total_cost|floatformat:2 }}$</p>
+  </div>
+{% endblock %}

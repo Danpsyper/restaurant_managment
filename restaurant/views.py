@@ -32,18 +32,34 @@ class DishListView(generic.ListView):
     paginate_by = 5
 
 
+class DishDetailView(generic.DetailView):
+    model = Dish
+    queryset = Dish.objects.select_related("dish_type")
+
+
 class DishTypeListView(generic.ListView):
     model = DishType
-    fields = "__all__"
     paginate_by = 5
+
+class DishTypeDetailView(generic.DetailView):
+    model = DishType
+    queryset = DishType.objects.prefetch_related("dishes")
+
 
 class IngredientListView(generic.ListView):
     model = Ingredient
-    fields = "__all__"
     paginate_by = 5
+
+class IngredientDetailView(generic.DetailView):
+    model = Ingredient
+    queryset = Ingredient.objects.prefetch_related("dishes")
+
 
 class CookListView(generic.ListView):
     model = Cook
-    ordering = ["username"]
-    fields = "__all__"
     paginate_by = 5
+
+
+class CookDetailView(generic.DetailView):
+    model = Cook
+    queryset = Cook.objects.prefetch_related("dishes__dish_type")

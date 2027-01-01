@@ -10,11 +10,13 @@
       <tr>
         <th>ID</th>
         <th>Name</th>
+        <th>Cost</th>
       </tr>
       {% for ingredient in ingredient_list %}
         <tr>
           <td>{{ ingredient.id }}</td>
-          <td>{{ ingredient.name }}</td>
+          <td><a href="{% url 'restaurant:ingredient-detail' pk=ingredient.id %}">{{ ingredient.name }}</a></td>
+          <td>{{ ingredient.cost }}$</td>
         </tr>
       {% endfor %}
     </table>

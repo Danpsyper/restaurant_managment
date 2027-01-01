@@ -14,7 +14,7 @@
       {% for dish_type in dishtype_list %}
         <tr>
           <td>{{ dish_type.id }}</td>
-          <td>{{ dish_type.name }}</td>
+          <td><a href="{% url 'restaurant:dish-type-detail' pk=dish_type.id %}">{{ dish_type.name }}</a></td>
         </tr>
       {% endfor %}
     </table>
