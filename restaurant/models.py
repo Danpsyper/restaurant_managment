@@ -38,6 +38,12 @@ class Dish(models.Model):
         related_name="dishes",
         blank=True,
     )
+    ingredients = models.ManyToManyField(
+        "Ingredient",
+        related_name="dishes",
+        blank=True,
+    )
+
 
     class Meta:
         ordering = ["name"]
@@ -46,3 +52,11 @@ class Dish(models.Model):
     def __str__(self):
         return self.name
 
+class Ingredient(models.Model):
+    name = models.CharField(max_length=255, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
