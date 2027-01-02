@@ -1,10 +1,16 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block content %}
   <div class="d-flex justify-content-between align-items-center">
     <h1>Dish list</h1>
       <a href="{% url 'restaurant:dish-create' %}" class="btn btn-primary" title="Add dish">+</a>
   </div>
+
+  <form action="" method="get">
+    {{ search_form|crispy }}
+    <input type="submit", value="🔎︎">
+  </form>
 
   {% if dish_list %}
     <table class="table">
