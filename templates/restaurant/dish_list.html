@@ -3,6 +3,7 @@
 {% block content %}
   <div class="d-flex justify-content-between align-items-center">
     <h1>Dish list</h1>
+      <a href="{% url 'restaurant:dish-create' %}" class="btn btn-primary" title="Add dish">+</a>
   </div>
 
   {% if dish_list %}
@@ -15,6 +16,8 @@
         <th>Dish type</th>
         <th>Cooks</th>
         <th>Ingredients</th>
+        <th>Update</th>
+        <th>Delete</th>
       </tr>
       {% for dish in dish_list %}
         <tr>
@@ -35,7 +38,10 @@
               <a href="{% url 'restaurant:ingredient-detail' pk=ingredient.id %}">{{ ingredient.name }}</a> {% if not forloop.last %}, {% endif %}
             {% empty %}
               -
-            {% endfor %}</td>
+            {% endfor %}
+          </td>
+          <td><a href="{% url 'restaurant:dish-update' pk=dish.id %}" class="btn btn-secondary btn-sm">Update</a></td>
+          <td><a href="{% url 'restaurant:dish-delete' pk=dish.id %}" class="btn btn-danger btn-sm">Delete</a></td>
         </tr>
       {% endfor %}
     </table>

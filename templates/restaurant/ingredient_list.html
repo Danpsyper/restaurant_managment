@@ -3,6 +3,7 @@
 {% block content %}
   <div class="d-flex justify-content-between align-items-center">
     <h1>Ingredient list</h1>
+      <a href="{% url 'restaurant:ingredient-create' %}" class="btn btn-primary" title="Add ingredient">+</a>
   </div>
 
   {% if ingredient_list %}
@@ -11,12 +12,16 @@
         <th>ID</th>
         <th>Name</th>
         <th>Cost</th>
+        <th>Update</th>
+        <th>Delete</th>
       </tr>
       {% for ingredient in ingredient_list %}
         <tr>
           <td>{{ ingredient.id }}</td>
           <td><a href="{% url 'restaurant:ingredient-detail' pk=ingredient.id %}">{{ ingredient.name }}</a></td>
           <td>{{ ingredient.cost }}$</td>
+          <td><a href="{% url 'restaurant:ingredient-update' pk=ingredient.id %}" class="btn btn-secondary btn-sm">Update</a></td>
+          <td><a href="{% url 'restaurant:ingredient-delete' pk=ingredient.id %}" class="btn btn-danger btn-sm">Delete</a></td>
         </tr>
       {% endfor %}
     </table>
